@@ -283,3 +283,14 @@ test("J'en ai moins : « 1/2 » se lit comme une demie, et « Annuler » après 
   expect(erreurs).toEqual([]);
   expect((await lireCarnet(page)).portions["quiche-lorraine"]).toBe(6);
 });
+
+test("ajout au menu d'une recette sans cuisson à suppléments : la feuille se ferme et la recette est au menu", async ({ page }) => {
+  const erreurs = [];
+  page.on("pageerror", e => erreurs.push(e.message));
+  await page.goto("/#/recette/dip-chevre-herbes");
+  await page.locator("#add-list").click();
+  await page.getByRole("dialog").getByRole("button", { name: "Ajouter tel quel" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect.poll(async () => (await lireCarnet(page)).menu.map(e => e.rid)).toEqual(["dip-chevre-herbes"]);
+  expect(erreurs).toEqual([]);
+});
