@@ -554,9 +554,10 @@ export function renderRecipe(r) {
       return;
     }
     nouvelles.forEach((n, i) => {
+      /* La puce « Sans cuisson » n'a pas de durée : rien à faire rouler. */
       const v = anciennes[i].querySelector(".tc-v");
-      const nv = n.querySelector(".tc-v").textContent;
-      if (v.textContent !== typo(nv)) rouler(v, typo(nv));
+      const nv = n.querySelector(".tc-v")?.textContent;
+      if (v && nv != null && v.textContent !== typo(nv)) rouler(v, typo(nv));
     });
   };
 

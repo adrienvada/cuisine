@@ -14,7 +14,7 @@
    toute seule quand l'un d'eux change. */
 
 /* >>> bloc généré par tools/version-sw.mjs — ne pas modifier à la main */
-const VERSION = "ff63e5e430";
+const VERSION = "e0c97cd4a8";
 
 const CORE = [
   "./",
